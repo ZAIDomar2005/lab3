@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab3 DOM - Student Version</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;padding:12px}
+#controls{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-bottom:12px}
+#controls button{padding:8px;border:1px solid #bbb;border-radius:6px;cursor:pointer}
+#stage{border:1px solid #ddd;padding:12px;border-radius:8px;min-height:300px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.card{border:1px solid #ccc;padding:8px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.big{font-size:28px}
+.red{color:#c00}
+.hide{display:none}
+#box{margin-top:10px;border:1px dashed #888;height:60px;display:flex;align-items:center;justify-content:center}
+#scrollLong{height:400px;overflow:auto;border:1px solid #ddd;margin-top:10px}
+#topBtn{position:fixed;right:10px;bottom:10px;display:none}
+.input-err{outline:2px solid #c00}
+</style>
+</head>
+<body>
+<h1 id="title">DOM Lab 3</h1>
+
+<div id="controls">
+<script>
+for(let i=1;i<=40;i++){document.write(`<button id="btn${i}">${i}</button>`)}
+</script>
+</div>
+
+<div id="stage">
+<h2 id="h2txt">hello dom</h2>
+<p id="p1" data-num="7">first p</p>
+<ul id="list">
+<li data-val="3">A</li>
+<li data-val="5">B</li>
+<li data-val="2">C</li>
+</ul>
+<img id="pic" src="https://via.placeholder.com/120" alt="img">
+<form id="theform">
+<input id="nameInput" type="text" placeholder="type here">
+<button id="submitBtn" type="submit">send</button>
+</form>
+<div id="cards"></div>
+<div id="box" tabindex="0">box</div>
+<div id="info"></div>
+<a id="alink" href="#" target="_blank">open</a>
+<div id="scrollLong"></div>
+<button id="topBtn">Top</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s)
+const $$=s=>document.querySelectorAll(s)
+const log=(m)=>{const div=$('#info');div.textContent=div.textContent?div.textContent+" | "+m:m}
+
+const h2=$('#h2txt')
+const p1=$('#p1')
+const list=$('#list')
+const pic=$('#pic')
+const cards=$('#cards')
+const box=$('#box')
+const info=$('#info')
+const alink=$('#alink')
+const scrollLong=$('#scrollLong')
+const topBtn=$('#topBtn')
+const form=$('#theform')
+const nameInput=$('#nameInput')
+for(let i=0;i<60;i++){const s=document.createElement('p');s.textContent='line '+(i+1);scrollLong.appendChild(s)}
+
+btn1.onclick=()=>{h2.textContent='DOM Started'}
+btn2.onclick=()=>{h2.classList.toggle('red')}
+btn3.onclick=()=>{h2.classList.toggle('big')}
+btn4.onclick=()=>{$('#stage').appendChild(document.createElement('p')).textContent='new para'}
+btn5.onclick=()=>{const last=$('#stage').lastElementChild;if(last&&last.id!=='box'&&last.id!=='info'&&last.id!=='scrollLong'&&last.id!=='topBtn') last.remove()}
+btn6.onclick=()=>{const li=document.createElement('li');li.textContent='X';li.dataset.val='4';list.appendChild(li)}
+btn7.onclick=()=>{list.firstElementChild?.remove()}
+btn8.onclick=()=>{pic.setAttribute('alt','ph');alink.setAttribute('href','https://example.com')}
+btn9.onclick=()=>{pic.removeAttribute('alt')}
+btn10.onclick=()=>{pic.src='https://via.placeholder.com/'+(100+Math.floor(Math.random()*80))}
+
+btn11.onclick=()=>{const c=document.createElement('div');c.className='card';c.textContent='card '+(cards.children.length+1);cards.appendChild(c)}
+btn12.onclick=()=>{const c=document.createElement('div');c.className='card';c.textContent='first';cards.prepend(c)}
+btn13.onclick=()=>{for(let i=0;i<3;i++){const c=document.createElement('div');c.className='card';c.textContent='m'+i;cards.appendChild(c)}}
+btn14.onclick=()=>{const n=cards.firstElementChild;if(n) cards.appendChild(n.cloneNode(true))}
+btn15.onclick=()=>{cards.innerHTML=''}
+btn16.onclick=()=>{const wrap=document.createElement('div');wrap.className='card';h2.parentNode.insertBefore(wrap,h2);wrap.appendChild(h2)}
+btn17.onclick=()=>{if(h2.parentNode.classList.contains('card')){h2.parentNode.parentNode.insertBefore(h2,h2.parentNode);h2.parentNode.remove()}}
+btn18.onclick=()=>{const a=list.children[0];const b=list.children[1];if(a&&b){list.insertBefore(b,a)}}
+btn19.onclick=()=>{[...list.children].forEach(li=>list.appendChild(li.cloneNode(true)))}
+btn20.onclick=()=>{const t=document.createElement('table');t.border='1';for(let r=0;r<3;r++){const tr=document.createElement('tr');for(let c=0;c<3;c++){const td=document.createElement('td');td.textContent=r+','+c;tr.appendChild(td)}t.appendChild(tr)}$('#stage').appendChild(t)}
+
+
+let clicks=0
+btn21.onclick=()=>{clicks++;log('clicks '+clicks)}
+btn22.ondblclick=()=>{document.body.style.background=document.body.style.background?'':'#f7f7f7'}
+btn23.onclick=()=>{nameInput.value='hi';nameInput.dispatchEvent(new Event('input'))}
+nameInput.addEventListener('input',e=>{p1.textContent=e.target.value||'first p'})
+let keys=0
+btn24.onclick=()=>{box.focus()}
+box.addEventListener('keydown',()=>{keys++;log('key '+keys)})
+form.addEventListener('submit',e=>{e.preventDefault();log('submit '+(nameInput.value||'empty'))})
+btn25.onclick=()=>{form.dispatchEvent(new Event('submit'))}
+btn26.onclick=()=>{nameInput.focus()}
+nameInput.addEventListener('blur',()=>{nameInput.classList.remove('input-err')})
+nameInput.addEventListener('focus',()=>{if(!nameInput.value) nameInput.classList.add('input-err')})
+btn27.onmouseover=()=>{h2.style.background=h2.style.background?'':'#eef'}
+btn28.oncontextmenu=(e)=>{e.preventDefault();log('no menu')}
+scrollLong.addEventListener('scroll',()=>{topBtn.style.display=scrollLong.scrollTop>120?'block':'none'})
+btn29.onclick=()=>{scrollLong.scrollTop=0}
+topBtn.onclick=()=>{scrollLong.scrollTop=0}
+btn30.onclick=()=>{if(nameInput.value.length<3){nameInput.classList.add('input-err');log('name short')}else{log('ok')}}
+
+
+btn31.onclick=()=>{$$('li').forEach((li,i)=>li.style.fontWeight=i%2?'bold':'')}
+btn32.onclick=()=>{p1.dataset.num=String((+p1.dataset.num||0)+1);log('num '+p1.dataset.num)}
+btn33.onclick=()=>{let s=0;$$('#list li').forEach(li=>s+=+(li.dataset.val||0));log('sum '+s)}
+btn34.onclick=()=>{$('#cards').classList.toggle('hide')}
+let disabled=false
+btn35.onclick=()=>{disabled=!disabled;$('#submitBtn').disabled=disabled}
+btn36.onclick=()=>{setTimeout(()=>{$('#stage').appendChild(Object.assign(document.createElement('div'),{textContent:'loaded'}))},400)}
+btn37.onclick=()=>{list.onclick=(e)=>{if(e.target.tagName==='LI'){e.target.textContent+='*'}}}
+btn38.onclick=()=>{localStorage.setItem('name',nameInput.value||'')}
+btn39.onclick=()=>{nameInput.value=localStorage.getItem('name')||'';nameInput.dispatchEvent(new Event('input'))}
+btn40.onclick=()=>{document.location.hash='#'}
+window.addEventListener('load',()=>{const n=localStorage.getItem('name');if(n){nameInput.value=n;nameInput.dispatchEvent(new Event('input'))}})
+</script>
+</body>
+</html>
